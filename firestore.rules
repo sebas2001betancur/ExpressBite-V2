@@ -1,0 +1,122 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Verifica que exista una sesión autenticada.
+    function iniciada() {
+      return request.auth != null;
+    }
+
+    // Verifica el rol almacenado en el documento del usuario.
+    function tieneRol(rolEsperado) {
+      return iniciada()
+        && exists(
+          /databases/$(database)/documents/usuarios/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/usuarios/$(request.auth.uid)
+        ).data.rol is string
+        && get(
+          /databases/$(database)/documents/usuarios/$(request.auth.uid)
+        ).data.rol == rolEsperado;
+    }
+
+    function esPersonal() {
+      return tieneRol('personal');
+    }
+
+    function esCliente() {
+      return tieneRol('cliente');
+    }
+
+    // -----------------------------------------
+    // USUARIOS
+    // -----------------------------------------
+    match /usuarios/{uid} {
+      allow read: if iniciada()
+        && request.auth.uid == uid;
+
+      allow create: if iniciada()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['correo', 'rol'])
+        && request.resource.data.keys().hasAll(['correo', 'rol'])
+        && request.resource.data.correo is string
+        && request.resource.data.rol in ['cliente', 'personal'];
+
+      allow update, delete: if false;
+    }
+
+    // -----------------------------------------
+    // PRODUCTOS
+    // -----------------------------------------
+    match /productos/{productoId} {
+      allow read: if iniciada();
+
+      allow create, update, delete: if esPersonal();
+    }
+
+    // -----------------------------------------
+    // PEDIDOS
+    // -----------------------------------------
+    match /pedidos/{pedidoId> {
+      // El cliente crea sus propios pedidos.
+      allow create: if esCliente()
+        && request.resource.data.keys().hasOnly([
+          'claimId',
+          'uid',
+          'correo',
+          'lineas',
+          'total',
+          'franja',
+          'estado',
+          'creadoEn'
+        ])
+        && request.resource.data.keys().hasAll([
+          'claimId',
+          'uid',
+          'correo',
+          'lineas',
+          'total',
+          'franja',
+          'estado',
+          'creadoEn'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.claimId is string
+        && request.resource.data.claimId.matches('EB-[A-Z0-9]{8}')
+        && request.resource.data.correo is string
+        && request.resource.data.lineas is list
+        && request.resource.data.lineas.size() > 0
+        && request.resource.data.lineas.size() <= 20
+        && request.resource.data.total is number
+        && request.resource.data.total > 0
+        && request.resource.data.franja is timestamp
+        && request.resource.data.creadoEn is timestamp;
+
+      // El cliente consulta sus pedidos.
+      // El personal puede consultar todos los pedidos.
+      allow read: if iniciada()
+        && (
+          resource.data.uid == request.auth.uid
+          || esPersonal()
+        );
+
+      // Solo personal puede actualizar el estado del pedido.
+      allow update: if esPersonal()
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['estado'])
+        && request.resource.data.estado in [
+          'pendiente',
+          'en_preparacion',
+          'listo',
+          'entregado'
+        ];
+
+      // No se permite eliminar pedidos.
+      allow delete: if false;
+    }
+  }
+}

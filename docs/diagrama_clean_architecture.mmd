@@ -1,0 +1,31 @@
+flowchart TB
+  subgraph PRESENTATION["PRESENTATION"]
+    V["PantallaCatalogo / GestionCatalogoPantalla"]
+    VM["CatalogoViewModel"]
+    V -->|eventos y render| VM
+  end
+
+  subgraph DOMAIN["DOMAIN"]
+    UC["Casos de uso\nObservar / Agregar / Cambiar / Eliminar"]
+    CONTRACT["Contrato CatalogoRepository"]
+    ENTITY["Entidades Producto / NuevoProducto"]
+    FAILURE["Falla"]
+    VM --> UC
+    UC --> CONTRACT
+    UC --> ENTITY
+  end
+
+  subgraph DATA["DATA"]
+    DTO["ProductoDto"]
+    SQL["SqliteCatalogoRepository"]
+    FIRE["FirestoreCatalogoRepository"]
+    SQL --> DTO
+    FIRE --> DTO
+    DTO --> ENTITY
+  end
+
+  COMPOSITION["Punto de composición\nmain.dart / main_cloud.dart"]
+  COMPOSITION -->|inyecta contrato| SQL
+  COMPOSITION -->|alternativa| FIRE
+  SQL -.->|implements| CONTRACT
+  FIRE -.->|implements| CONTRACT
