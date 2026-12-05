@@ -8,7 +8,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**@immutable
+@immutable
 class PersonalEstado {
   const PersonalEstado({this.pedidos, this.error});
   final List<Pedido>? pedidos;
@@ -146,4 +146,3 @@ class PersonalViewModel extends Notifier<PersonalEstado> {
     }
   }
 }
-**/
