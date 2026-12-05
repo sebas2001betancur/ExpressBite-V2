@@ -5,7 +5,7 @@ import 'package:express_bites/domain/entities/producto.dart';
 ///
 /// El DTO es parte de Data. El dominio nunca recibe documentos Firestore ni
 /// filas SQLite.
-/**class ProductoDto {
+class ProductoDto {
   const ProductoDto({
     required this.id,
     required this.nombre,
@@ -104,4 +104,4 @@ import 'package:express_bites/domain/entities/producto.dart';
     }
     throw FormatException('El campo "$campo" no contiene un entero válido.');
   }
-}**/
+}
