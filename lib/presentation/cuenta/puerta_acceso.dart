@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Decide qué vista mostrar a partir de la sesión y el rol del usuario.
-/**class PuertaAcceso extends ConsumerWidget {
+class PuertaAcceso extends ConsumerWidget {
   const PuertaAcceso({super.key});
 
   @override
@@ -27,4 +27,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     return ClienteShell(key: ValueKey(usuario.uid), usuario: usuario);
   }
 }
-**/
