@@ -6,7 +6,7 @@ import 'package:express_bites/presentation/widgets/estado_vista.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class CarritoVista extends ConsumerWidget {
+class CarritoVista extends ConsumerWidget {
   const CarritoVista({super.key, required this.usuario});
 
   final Usuario usuario;
@@ -21,13 +21,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
     if (elegida == null || !context.mounted) return;
     final hoy = DateTime.now();
-    ref.read(carritoViewModelProvider(usuario).notifier).elegirHora(
-      DateTime(hoy.year, hoy.month, hoy.day, elegida.hour, elegida.minute),
-    );
+    ref
+        .read(carritoViewModelProvider(usuario).notifier)
+        .elegirHora(
+          DateTime(hoy.year, hoy.month, hoy.day, elegida.hour, elegida.minute),
+        );
   }
 
   Future<void> _confirmar(BuildContext context, WidgetRef ref) async {
-    final pedido = await ref.read(carritoViewModelProvider(usuario).notifier).confirmar();
+    final pedido = await ref
+        .read(carritoViewModelProvider(usuario).notifier)
+        .confirmar();
     if (pedido == null || !context.mounted) return;
     Navigator.pushReplacement(
       context,
@@ -76,13 +80,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                             IconButton(
                               tooltip: 'Quitar uno',
                               icon: const Icon(Icons.remove_circle_outline),
-                              onPressed: () => acciones.cambiarCantidad(indice, -1),
+                              onPressed: () =>
+                                  acciones.cambiarCantidad(indice, -1),
                             ),
                             Text('${linea.cantidad}'),
                             IconButton(
                               tooltip: 'Agregar uno',
                               icon: const Icon(Icons.add_circle_outline),
-                              onPressed: () => acciones.cambiarCantidad(indice, 1),
+                              onPressed: () =>
+                                  acciones.cambiarCantidad(indice, 1),
                             ),
                           ],
                         ),
@@ -97,7 +103,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text('Franja de recogida (Pick & Go)', style: tema.textTheme.titleSmall),
+                        Text(
+                          'Franja de recogida (Pick & Go)',
+                          style: tema.textTheme.titleSmall,
+                        ),
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 8,
@@ -114,23 +123,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                             ),
                             ActionChip(
                               avatar: const Icon(Icons.access_time),
-                              label: Text(estado.horaFija == null
-                                  ? 'Otra hora'
-                                  : 'A las ${formatoHora(estado.horaFija!)}'),
+                              label: Text(
+                                estado.horaFija == null
+                                    ? 'Otra hora'
+                                    : 'A las ${formatoHora(estado.horaFija!)}',
+                              ),
                               onPressed: () => _elegirHora(context, ref),
                             ),
                           ],
                         ),
                         if (estado.error != null) ...[
                           const SizedBox(height: 8),
-                          Text(estado.error!, style: TextStyle(color: tema.colorScheme.error)),
+                          Text(
+                            estado.error!,
+                            style: TextStyle(color: tema.colorScheme.error),
+                          ),
                         ],
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text('Total'),
-                            Text(formatoDinero(estado.total), style: tema.textTheme.titleLarge),
+                            Text(
+                              formatoDinero(estado.total),
+                              style: tema.textTheme.titleLarge,
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -140,7 +157,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                               : () => _confirmar(context, ref),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            child: Text(estado.confirmando ? 'Enviando...' : 'Confirmar pedido'),
+                            child: Text(
+                              estado.confirmando
+                                  ? 'Enviando...'
+                                  : 'Confirmar pedido',
+                            ),
                           ),
                         ),
                       ],
@@ -152,4 +173,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-*/
