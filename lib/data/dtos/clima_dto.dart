@@ -1,6 +1,6 @@
 import 'package:express_bites/domain/entities/clima.dart';
 
-/**class ClimaDto {
+class ClimaDto {
   const ClimaDto({required this.temperatura, required this.lluvia});
 
   factory ClimaDto.desdeJson(Object? json) {
@@ -8,8 +8,10 @@ import 'package:express_bites/domain/entities/clima.dart';
       final actual = json['current'] as Map;
       final temperatura = actual['temperature_2m'];
       final lluvia = actual['precipitation'];
-      if (temperatura is num && temperatura.isFinite &&
-          lluvia is num && lluvia.isFinite) {
+      if (temperatura is num &&
+          temperatura.isFinite &&
+          lluvia is num &&
+          lluvia.isFinite) {
         return ClimaDto(
           temperatura: temperatura.toDouble(),
           lluvia: lluvia.toDouble(),
@@ -24,4 +26,3 @@ import 'package:express_bites/domain/entities/clima.dart';
 
   Clima aEntidad() => Clima(temperatura: temperatura, lluvia: lluvia);
 }
-**/
