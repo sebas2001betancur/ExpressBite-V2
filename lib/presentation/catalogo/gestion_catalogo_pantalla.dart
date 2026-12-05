@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Vista operativa del menú del personal. Las acciones pasan por el ViewModel
 /// y los casos de uso; no se crean repositorios ni dependencias en la pantalla.
-/**class GestionCatalogoPantalla extends ConsumerWidget {
+class GestionCatalogoPantalla extends ConsumerWidget {
   const GestionCatalogoPantalla({super.key});
 
   @override
@@ -27,7 +27,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                 if (catalogo.error != null)
                   Padding(
                     padding: const EdgeInsets.all(8),
-                    child: Text(catalogo.error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                    child: Text(
+                      catalogo.error!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
                   ),
                 Expanded(
                   child: (catalogo.productos ?? const []).isEmpty
@@ -44,10 +49,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                             for (final producto in catalogo.productos!)
                               SwitchListTile(
                                 title: Text(producto.nombre),
-                                subtitle: Text('${producto.categoria} · ${formatoDinero(producto.precio)}'),
+                                subtitle: Text(
+                                  '${producto.categoria} · ${formatoDinero(producto.precio)}',
+                                ),
                                 value: producto.disponible,
                                 onChanged: enLinea
-                                    ? (disponible) => acciones.cambiarDisponibilidad(producto.id, disponible)
+                                    ? (disponible) =>
+                                          acciones.cambiarDisponibilidad(
+                                            producto.id,
+                                            disponible,
+                                          )
                                     : null,
                               ),
                           ],
@@ -58,5 +69,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-
-*/
