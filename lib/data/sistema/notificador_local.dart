@@ -2,7 +2,7 @@ import 'package:express_bites/domain/repositories/notificador.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// Notificaciones locales de Android con `flutter_local_notifications` 19.x.
-/**class NotificadorLocal implements Notificador {
+class NotificadorLocal implements Notificador {
   final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
   bool _listo = false;
@@ -49,4 +49,3 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
     }
   }
 }
-**/
