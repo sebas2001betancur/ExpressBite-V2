@@ -1,7 +1,7 @@
 import 'package:express_bites/domain/repositories/preferencias_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/**class PreferenciasShared implements PreferenciasRepository {
+class PreferenciasShared implements PreferenciasRepository {
   static const _claveTema = 'modo_tema';
 
   @override
@@ -19,4 +19,4 @@ import 'package:shared_preferences/shared_preferences.dart';
     final preferencias = await SharedPreferences.getInstance();
     await preferencias.setString(_claveTema, modo.name);
   }
-}**/
+}
