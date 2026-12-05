@@ -5,7 +5,7 @@ import 'package:express_bites/domain/entities/usuario.dart';
 import 'package:express_bites/domain/repositories/sesion_segura.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-/**class SesionSeguraStorage implements SesionSegura {
+class SesionSeguraStorage implements SesionSegura {
   SesionSeguraStorage([FlutterSecureStorage? almacenamiento])
     : _almacenamiento = almacenamiento ?? const FlutterSecureStorage();
 
@@ -54,4 +54,3 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
     }
   }
 }
-**/
