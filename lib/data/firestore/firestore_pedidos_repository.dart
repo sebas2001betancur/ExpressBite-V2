@@ -10,7 +10,7 @@ import 'package:express_bites/domain/entities/usuario.dart';
 import 'package:express_bites/domain/failures/falla.dart';
 import 'package:express_bites/domain/repositories/pedidos_repository.dart';
 
-/**class FirestorePedidosRepository implements PedidosRepository {
+class FirestorePedidosRepository implements PedidosRepository {
   FirestorePedidosRepository(FirebaseFirestore firestore)
     : _coleccion = firestore.collection('pedidos');
 
@@ -311,4 +311,3 @@ import 'package:express_bites/domain/repositories/pedidos_repository.dart';
     );
   }
 }
-**/
