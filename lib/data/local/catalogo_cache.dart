@@ -4,7 +4,7 @@ import 'package:path/path.dart' as path;
 import 'package:sqflite/sqflite.dart';
 
 /// Copia local del catálogo remoto. Es un detalle de la capa de datos.
-/**abstract interface class CatalogoCache {
+abstract interface class CatalogoCache {
   Future<List<Producto>> leer();
 
   Future<void> reemplazar(List<Producto> productos);
@@ -39,10 +39,7 @@ class CatalogoCacheSqlite implements CatalogoCache {
   @override
   Future<List<Producto>> leer() async {
     try {
-      final filas = await _database.query(
-        'catalogo_cache',
-        orderBy: 'id ASC',
-      );
+      final filas = await _database.query('catalogo_cache', orderBy: 'id ASC');
       return [
         for (final fila in filas)
           Producto(
@@ -80,4 +77,3 @@ class CatalogoCacheSqlite implements CatalogoCache {
     }
   }
 }
-**/
