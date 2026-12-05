@@ -20,7 +20,6 @@ import 'package:express_bites/domain/repositories/ticket_local_repository.dart';
     NuevoPedido nuevo, {
     String? id,
   }) async {
-  
     final pedido = await _pedidos.crear(
       id: id ?? nuevoId(),
       usuario: usuario,
