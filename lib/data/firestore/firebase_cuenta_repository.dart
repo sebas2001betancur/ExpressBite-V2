@@ -8,7 +8,7 @@ import 'package:express_bites/domain/repositories/sesion_segura.dart';
 
 /// Cuenta con Firebase Authentication. El rol vive en `usuarios/{uid}`; sin
 /// conexión se recupera la última sesión conocida del almacenamiento seguro.
-/**class FirebaseCuentaRepository implements CuentaRepository {
+class FirebaseCuentaRepository implements CuentaRepository {
   factory FirebaseCuentaRepository({
     required FirebaseAuth auth,
     required FirebaseFirestore firestore,
@@ -133,4 +133,4 @@ import 'package:express_bites/domain/repositories/sesion_segura.dart';
       throw Falla(error.code);
     }
   }
-}**/
+}
