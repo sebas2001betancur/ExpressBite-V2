@@ -135,6 +135,7 @@ class CarritoViewModel extends Notifier<CarritoEstado> {
       final confirmar = ref.read(confirmarPedidoProvider);
       final id = _idEnCurso ??= confirmar.nuevoId();
       final pedido = await confirmar(_usuario, nuevo, id: id);
+      
       if (!ref.mounted) return pedido;
       state = const CarritoEstado();
       _idEnCurso = null;

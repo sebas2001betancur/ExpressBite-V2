@@ -2,7 +2,7 @@ import 'package:express_bites/domain/entities/producto.dart';
 import 'package:express_bites/presentation/formato.dart';
 import 'package:material_ui/material_ui.dart';
 
-/**class ProductoCard extends StatelessWidget {
+class ProductoCard extends StatelessWidget {
   const ProductoCard({
     super.key,
     required this.producto,
@@ -71,4 +71,3 @@ import 'package:material_ui/material_ui.dart';
     );
   }
 }
-**/
