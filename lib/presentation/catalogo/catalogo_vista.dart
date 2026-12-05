@@ -8,11 +8,8 @@ import 'package:express_bites/widgets/producto_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class CatalogoVista extends ConsumerWidget {
-  const CatalogoVista({
-    super.key,
-    required this.onAbrirDetalle,
-  });
+class CatalogoVista extends ConsumerWidget {
+  const CatalogoVista({super.key, required this.onAbrirDetalle});
 
   final void Function(Producto producto) onAbrirDetalle;
 
@@ -98,7 +95,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 }
 
 class _Chip extends StatelessWidget {
-  const _Chip({required this.texto, required this.seleccionado, required this.onTap});
+  const _Chip({
+    required this.texto,
+    required this.seleccionado,
+    required this.onTap,
+  });
   final String texto;
   final bool seleccionado;
   final VoidCallback onTap;
@@ -137,7 +138,10 @@ class _TarjetaClima extends StatelessWidget {
       EstadoClima.error => ListTile(
         leading: const Icon(Icons.cloud_off),
         title: Text(clima.error ?? 'No se pudo consultar el clima'),
-        trailing: TextButton(onPressed: onReintentar, child: const Text('Reintentar')),
+        trailing: TextButton(
+          onPressed: onReintentar,
+          child: const Text('Reintentar'),
+        ),
       ),
       EstadoClima.listo => _listo(clima.clima!),
     };
@@ -160,4 +164,3 @@ class _TarjetaClima extends StatelessWidget {
     ),
   );
 }
-**/
