@@ -12,7 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Navegación del cliente. El estado de catálogo, carrito y tickets se obtiene
 /// mediante providers; la vista no crea ni destruye ViewModels manualmente.
-/**class ClienteShell extends ConsumerWidget {
+class ClienteShell extends ConsumerWidget {
   const ClienteShell({super.key, required this.usuario});
 
   final Usuario usuario;
@@ -83,7 +83,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
             icon: const Icon(Icons.person),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => PerfilPantalla(usuario: usuario)),
+              MaterialPageRoute(
+                builder: (_) => PerfilPantalla(usuario: usuario),
+              ),
             ),
           ),
         ],
@@ -104,4 +106,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-*/
