@@ -7,7 +7,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**@immutable
+@immutable
 class TicketsEstado {
   const TicketsEstado({
     this.pedidos,
@@ -165,4 +165,3 @@ class TicketsViewModel extends Notifier<TicketsEstado> {
     }
   }
 }
-**/

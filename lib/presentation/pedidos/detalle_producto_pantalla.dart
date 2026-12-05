@@ -4,7 +4,7 @@ import 'package:express_bites/presentation/formato.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pantalla de detalle de V1 conectada a la entidad LíneaPedido de V2.
-/**class DetalleProductoPantalla extends StatefulWidget {
+class DetalleProductoPantalla extends StatefulWidget {
   const DetalleProductoPantalla({
     super.key,
     required this.producto,
@@ -30,17 +30,15 @@ class _DetalleProductoPantallaState extends State<DetalleProductoPantalla> {
     'Deslactosada': 500.0,
     'Almendras': 1000.0,
   };
-  static const _recargoExtra = {
-    'Extra de café': 1500.0,
-    'Canela': 500.0,
-  };
+  static const _recargoExtra = {'Extra de café': 1500.0, 'Canela': 500.0};
 
   String? _tamano;
   String? _leche;
   final Set<String> _extras = {};
   final TextEditingController _notas = TextEditingController();
 
-  double get _precio => widget.producto.precio +
+  double get _precio =>
+      widget.producto.precio +
       (_recargoTamano[_tamano] ?? 0) +
       (_recargoLeche[_leche] ?? 0) +
       _extras.fold<double>(
@@ -57,7 +55,9 @@ class _DetalleProductoPantallaState extends State<DetalleProductoPantalla> {
   void _agregar() {
     if (_tamano == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selecciona un tamaño antes de continuar')),
+        const SnackBar(
+          content: Text('Selecciona un tamaño antes de continuar'),
+        ),
       );
       return;
     }
@@ -97,7 +97,10 @@ class _DetalleProductoPantallaState extends State<DetalleProductoPantalla> {
           const SizedBox(height: 20),
           Text(producto.nombre, style: tema.textTheme.headlineSmall),
           Text(producto.categoria, style: tema.textTheme.bodyMedium),
-          Text(formatoDinero(producto.precio), style: tema.textTheme.titleLarge),
+          Text(
+            formatoDinero(producto.precio),
+            style: tema.textTheme.titleLarge,
+          ),
           const SizedBox(height: 24),
           Text('Tamaño *', style: tema.textTheme.titleMedium),
           RadioGroup<String>(
@@ -181,4 +184,4 @@ class _DetalleProductoPantallaState extends State<DetalleProductoPantalla> {
       ),
     );
   }
-}**/
+}
