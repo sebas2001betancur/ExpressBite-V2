@@ -7,7 +7,7 @@ import 'package:express_bites/domain/repositories/ticket_local_repository.dart';
 /// Confirma la orden en la nube y guarda una copia local del ticket para uso
 /// offline. El aviso al cliente se produce cuando el personal marca el pedido
 /// como listo, igual que en el flujo de V1.
-/**class ConfirmarPedido {
+class ConfirmarPedido {
   const ConfirmarPedido(this._pedidos, this._tickets);
 
   final PedidosRepository _pedidos;
@@ -15,11 +15,7 @@ import 'package:express_bites/domain/repositories/ticket_local_repository.dart';
 
   String nuevoId() => _pedidos.nuevoId();
 
-  Future<Pedido> call(
-    Usuario usuario,
-    NuevoPedido nuevo, {
-    String? id,
-  }) async {
+  Future<Pedido> call(Usuario usuario, NuevoPedido nuevo, {String? id}) async {
     final pedido = await _pedidos.crear(
       id: id ?? nuevoId(),
       usuario: usuario,
@@ -33,4 +29,3 @@ import 'package:express_bites/domain/repositories/ticket_local_repository.dart';
     return pedido;
   }
 }
-*/
