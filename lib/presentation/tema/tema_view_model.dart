@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:express_bites/presentation/providers/dependencies_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class TemaViewModel extends Notifier<ModoTema> {
+class TemaViewModel extends Notifier<ModoTema> {
   @override
   ModoTema build() {
     final preferencias = ref.watch(preferenciasRepositoryProvider);
@@ -60,4 +60,3 @@ extension ModoTemaExtension on ModoTema {
     ModoTema.sistema => ThemeMode.system,
   };
 }
-**/
