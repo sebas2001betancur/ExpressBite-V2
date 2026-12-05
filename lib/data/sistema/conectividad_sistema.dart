@@ -4,7 +4,7 @@ import 'package:express_bites/domain/repositories/conectividad_repository.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 /// Comprueba periódicamente si existe acceso real a internet.
-/**class ConectividadSistema implements ConectividadRepository {
+class ConectividadSistema implements ConectividadRepository {
   ConectividadSistema({this.intervalo = const Duration(seconds: 6)});
 
   final Duration intervalo;
@@ -32,4 +32,4 @@ import 'package:internet_connection_checker_plus/internet_connection_checker_plu
       return false;
     }
   }
-}**/
+}
