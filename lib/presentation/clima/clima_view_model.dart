@@ -7,7 +7,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**enum EstadoClima { cargando, listo, error }
+enum EstadoClima { cargando, listo, error }
 
 @immutable
 class ClimaEstado {
@@ -20,7 +20,8 @@ class ClimaEstado {
   final EstadoClima estado;
   final Clima? clima;
   final String? error;
-  String get categoriaSugerida => clima?.categoriaSugerida ?? 'Bebidas calientes';
+  String get categoriaSugerida =>
+      clima?.categoriaSugerida ?? 'Bebidas calientes';
 }
 
 class ClimaViewModel extends Notifier<ClimaEstado> {
@@ -49,4 +50,3 @@ class ClimaViewModel extends Notifier<ClimaEstado> {
     }
   }
 }
-**/
