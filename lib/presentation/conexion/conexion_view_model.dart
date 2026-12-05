@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:express_bites/presentation/providers/dependencies_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class ConexionViewModel extends Notifier<bool> {
+class ConexionViewModel extends Notifier<bool> {
   StreamSubscription<bool>? _suscripcion;
 
   @override
@@ -19,4 +19,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     return true;
   }
 }
-**/
