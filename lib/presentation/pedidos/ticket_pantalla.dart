@@ -6,7 +6,7 @@ import 'package:express_bites/presentation/providers/view_models_providers.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class TicketPantalla extends ConsumerWidget {
+class TicketPantalla extends ConsumerWidget {
   const TicketPantalla({
     super.key,
     required this.inicial,
@@ -41,24 +41,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                   const Text('Claim ID'),
                   SelectableText(
                     pedido.claimId,
-                    style: tema.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: tema.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Chip(label: Text(pedido.estado.etiqueta)),
                   if (pedido.pendiente || seguimiento.esCopiaLocal)
                     const Text('Pendiente de enviar al servidor'),
                   const SizedBox(height: 8),
-                  Text('Recogida: ${formatoHora(pedido.franja)} · ${formatoFecha(pedido.franja)}'),
+                  Text(
+                    'Recogida: ${formatoHora(pedido.franja)} · ${formatoFecha(pedido.franja)}',
+                  ),
                   const Divider(height: 32),
                   for (final linea in pedido.lineas)
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
                       title: Text('${linea.cantidad} × ${linea.nombre}'),
-                      subtitle: Text([
-                        linea.descripcion,
-                        if (linea.notas.isNotEmpty) 'Notas: ${linea.notas}',
-                      ].join('\n')),
+                      subtitle: Text(
+                        [
+                          linea.descripcion,
+                          if (linea.notas.isNotEmpty) 'Notas: ${linea.notas}',
+                        ].join('\n'),
+                      ),
                       trailing: Text(formatoDinero(linea.subtotal)),
                     ),
                   const Divider(height: 32),
@@ -66,7 +72,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('Total'),
-                      Text(formatoDinero(pedido.total), style: tema.textTheme.titleLarge),
+                      Text(
+                        formatoDinero(pedido.total),
+                        style: tema.textTheme.titleLarge,
+                      ),
                     ],
                   ),
                 ],
@@ -83,4 +92,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-**/

@@ -7,7 +7,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**@immutable
+@immutable
 class TicketsEstado {
   const TicketsEstado({
     this.pedidos,
@@ -21,8 +21,7 @@ class TicketsEstado {
   final String? error;
   final bool cargaLocalTerminada;
 
-  bool get cargando =>
-      pedidos == null && !cargaLocalTerminada && error == null;
+  bool get cargando => pedidos == null && !cargaLocalTerminada && error == null;
 
   List<Pedido> get _listaVisible =>
       (pedidos == null || pedidos!.isEmpty) ? locales : pedidos!;
@@ -110,16 +109,18 @@ class TicketsViewModel extends Notifier<TicketsEstado> {
     }
 
     if (_disposed || !ref.mounted) return;
-    _suscripcion = ref.read(observarMisPedidosProvider)(_usuario.uid).listen(
-      _alRecibir,
-      onError: (Object error, StackTrace stackTrace) {
-        if (_disposed || !ref.mounted) return;
-        state = state.copyWith(
-          limpiarPedidos: true,
-          error: 'No se pudieron leer tus pedidos',
+    _suscripcion = ref
+        .read(observarMisPedidosProvider)(_usuario.uid)
+        .listen(
+          _alRecibir,
+          onError: (Object error, StackTrace stackTrace) {
+            if (_disposed || !ref.mounted) return;
+            state = state.copyWith(
+              limpiarPedidos: true,
+              error: 'No se pudieron leer tus pedidos',
+            );
+          },
         );
-      },
-    );
   }
 
   void _alRecibir(List<Pedido> lista) {
@@ -131,10 +132,12 @@ class TicketsViewModel extends Notifier<TicketsEstado> {
           anterior != EstadoPedido.listo &&
           pedido.estado == EstadoPedido.listo) {
         unawaited(
-          ref.read(notificadorProvider).avisar(
-            'Tu pedido está listo',
-            'Pasa por la barra con el código ${pedido.claimId}',
-          ),
+          ref
+              .read(notificadorProvider)
+              .avisar(
+                'Tu pedido está listo',
+                'Pasa por la barra con el código ${pedido.claimId}',
+              ),
         );
       }
       _estados[pedido.id] = pedido.estado;
@@ -142,10 +145,7 @@ class TicketsViewModel extends Notifier<TicketsEstado> {
     _sembrado = true;
 
     if (lista.isEmpty && state.locales.isNotEmpty) {
-      state = state.copyWith(
-        pedidos: const [],
-        limpiarError: true,
-      );
+      state = state.copyWith(pedidos: const [], limpiarError: true);
     } else {
       state = state.copyWith(
         pedidos: List.unmodifiable(lista),
@@ -165,4 +165,3 @@ class TicketsViewModel extends Notifier<TicketsEstado> {
     }
   }
 }
-**/
