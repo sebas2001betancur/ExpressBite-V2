@@ -12,7 +12,7 @@ import 'package:sqflite/sqflite.dart';
 /// Adaptador local de [CatalogoRepository] mediante SQLite.
 ///
 /// Solo esta clase conoce sqflite, tablas, filas y consultas SQL.
-/**class SqliteCatalogoRepository implements CatalogoRepository {
+class SqliteCatalogoRepository implements CatalogoRepository {
   SqliteCatalogoRepository._(this._database);
 
   final Database _database;
@@ -153,10 +153,7 @@ import 'package:sqflite/sqflite.dart';
   }
 
   Future<List<Producto>> _leer() async {
-    final filas = await _database.query(
-      'productos',
-      orderBy: 'rowid ASC',
-    );
+    final filas = await _database.query('productos', orderBy: 'rowid ASC');
     return [for (final fila in filas) ProductoDto.desdeFila(fila).aEntidad()];
   }
 
@@ -169,4 +166,3 @@ import 'package:sqflite/sqflite.dart';
     await _database.close();
   }
 }
-**/

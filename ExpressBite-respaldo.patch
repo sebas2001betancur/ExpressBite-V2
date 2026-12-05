@@ -1,0 +1,797 @@
+diff --git a/lib/data/api/clima_api_repository.dart b/lib/data/api/clima_api_repository.dart
+index 0da3702..e7d2978 100644
+--- a/lib/data/api/clima_api_repository.dart
++++ b/lib/data/api/clima_api_repository.dart
+@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
+ 
+ /// Consulta Open-Meteo con la misma ubicación, variables y comportamiento
+ /// observable de V1; el cliente HTTP se mantiene inyectable en V2.
+-/**class ClimaApiRepository implements ClimaRepository {
++class ClimaApiRepository implements ClimaRepository {
+   ClimaApiRepository({http.Client? cliente})
+     : _cliente = cliente ?? http.Client();
+ 
+@@ -20,14 +20,14 @@ import 'package:http/http.dart' as http;
+     'latitude': '6.17',
+     'longitude': '-75.58',
+     'current': 'temperature_2m,precipitation',
+-  });**/
++  });
+ 
+-/**  @override
++  @override
+   Future<Clima> actual() async {
+     try {
+-      final respuesta = await _cliente.get(_url).timeout(
+-        const Duration(seconds: 5),
+-      );
++      final respuesta = await _cliente
++          .get(_url)
++          .timeout(const Duration(seconds: 5));
+       if (respuesta.statusCode != 200) {
+         throw Falla('servidor-${respuesta.statusCode}');
+       }
+@@ -48,4 +48,4 @@ import 'package:http/http.dart' as http;
+       throw const Falla('sin-conexion');
+     }
+   }
+-}**/
++}
+diff --git a/lib/data/dtos/clima_dto.dart b/lib/data/dtos/clima_dto.dart
+index e6825ed..9c1cda6 100644
+--- a/lib/data/dtos/clima_dto.dart
++++ b/lib/data/dtos/clima_dto.dart
+@@ -1,6 +1,6 @@
+ import 'package:express_bites/domain/entities/clima.dart';
+ 
+-/**class ClimaDto {
++class ClimaDto {
+   const ClimaDto({required this.temperatura, required this.lluvia});
+ 
+   factory ClimaDto.desdeJson(Object? json) {
+@@ -8,8 +8,10 @@ import 'package:express_bites/domain/entities/clima.dart';
+       final actual = json['current'] as Map;
+       final temperatura = actual['temperature_2m'];
+       final lluvia = actual['precipitation'];
+-      if (temperatura is num && temperatura.isFinite &&
+-          lluvia is num && lluvia.isFinite) {
++      if (temperatura is num &&
++          temperatura.isFinite &&
++          lluvia is num &&
++          lluvia.isFinite) {
+         return ClimaDto(
+           temperatura: temperatura.toDouble(),
+           lluvia: lluvia.toDouble(),
+@@ -24,4 +26,3 @@ import 'package:express_bites/domain/entities/clima.dart';
+ 
+   Clima aEntidad() => Clima(temperatura: temperatura, lluvia: lluvia);
+ }
+-**/
+diff --git a/lib/data/dtos/pedido_dto.dart b/lib/data/dtos/pedido_dto.dart
+index 2c46b0b..51b7e4d 100644
+--- a/lib/data/dtos/pedido_dto.dart
++++ b/lib/data/dtos/pedido_dto.dart
+@@ -6,7 +6,7 @@ import 'package:express_bites/domain/entities/pedido.dart';
+ /// Adaptador entre Firestore, SQLite (JSON) y las entidades del dominio.
+ /// Los campos de personalización son opcionales al leer para conservar
+ /// compatibilidad con pedidos guardados por versiones anteriores de V2.
+-/**class PedidoDto {
++class PedidoDto {
+   const PedidoDto._();
+ 
+   static Pedido desdeFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
+@@ -78,7 +78,9 @@ import 'package:express_bites/domain/entities/pedido.dart';
+     final precio = valor['precio'];
+     final minutos = valor['minutos'];
+     final cantidad = valor['cantidad'];
+-    if (precio is! num || minutos is! num || (cantidad != null && cantidad is! num)) {
++    if (precio is! num ||
++        minutos is! num ||
++        (cantidad != null && cantidad is! num)) {
+       throw const FormatException('Línea con números inválidos.');
+     }
+     final extras = valor['extras'];
+@@ -86,10 +88,14 @@ import 'package:express_bites/domain/entities/pedido.dart';
+       nombre: _texto(valor['nombre'], 'nombre'),
+       precio: precio.toDouble(),
+       minutosPreparacion: minutos.toInt(),
+-      productoId: valor['productoId'] is String ? valor['productoId'] as String : '',
++      productoId: valor['productoId'] is String
++          ? valor['productoId'] as String
++          : '',
+       tamano: valor['tamano'] is String ? valor['tamano'] as String : '',
+       leche: valor['leche'] is String ? valor['leche'] as String : null,
+-      extras: extras is List ? extras.whereType<String>().toList(growable: false) : const [],
++      extras: extras is List
++          ? extras.whereType<String>().toList(growable: false)
++          : const [],
+       notas: valor['notas'] is String ? valor['notas'] as String : '',
+       cantidad: cantidad == null ? 1 : (cantidad as num).toInt(),
+     );
+@@ -111,4 +117,4 @@ import 'package:express_bites/domain/entities/pedido.dart';
+     if (valor is String && valor.isNotEmpty) return valor;
+     throw FormatException('El campo "$campo" no contiene texto válido.');
+   }
+-}**/
++}
+diff --git a/lib/data/dtos/producto_dto.dart b/lib/data/dtos/producto_dto.dart
+index ce30f1c..d456e9b 100644
+--- a/lib/data/dtos/producto_dto.dart
++++ b/lib/data/dtos/producto_dto.dart
+@@ -5,7 +5,7 @@ import 'package:express_bites/domain/entities/producto.dart';
+ ///
+ /// El DTO es parte de Data. El dominio nunca recibe documentos Firestore ni
+ /// filas SQLite.
+-/**class ProductoDto {
++class ProductoDto {
+   const ProductoDto({
+     required this.id,
+     required this.nombre,
+@@ -104,4 +104,4 @@ import 'package:express_bites/domain/entities/producto.dart';
+     }
+     throw FormatException('El campo "$campo" no contiene un entero válido.');
+   }
+-}**/
++}
+diff --git a/lib/data/firestore/firebase_cuenta_repository.dart b/lib/data/firestore/firebase_cuenta_repository.dart
+index 01d04ac..42779d9 100644
+--- a/lib/data/firestore/firebase_cuenta_repository.dart
++++ b/lib/data/firestore/firebase_cuenta_repository.dart
+@@ -8,7 +8,7 @@ import 'package:express_bites/domain/repositories/sesion_segura.dart';
+ 
+ /// Cuenta con Firebase Authentication. El rol vive en `usuarios/{uid}`; sin
+ /// conexión se recupera la última sesión conocida del almacenamiento seguro.
+-/**class FirebaseCuentaRepository implements CuentaRepository {
++class FirebaseCuentaRepository implements CuentaRepository {
+   factory FirebaseCuentaRepository({
+     required FirebaseAuth auth,
+     required FirebaseFirestore firestore,
+@@ -133,4 +133,4 @@ import 'package:express_bites/domain/repositories/sesion_segura.dart';
+       throw Falla(error.code);
+     }
+   }
+-}**/
++}
+diff --git a/lib/data/firestore/firestore_catalogo_repository.dart b/lib/data/firestore/firestore_catalogo_repository.dart
+index 665f1cd..cf6c27f 100644
+--- a/lib/data/firestore/firestore_catalogo_repository.dart
++++ b/lib/data/firestore/firestore_catalogo_repository.dart
+@@ -10,7 +10,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
+ /// La colección esperada se llama `productos`. Los documentos usan los campos
+ /// nombre, categoria, precio, minutosPreparacion y disponible.
+ 
+-/*class FirestoreCatalogoRepository implements CatalogoRepository {
++class FirestoreCatalogoRepository implements CatalogoRepository {
+   FirestoreCatalogoRepository(FirebaseFirestore firestore)
+     : _firestore = firestore,
+       _coleccion = firestore.collection('productos');
+@@ -56,10 +56,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
+     return _proteger(() async {
+       final lote = _firestore.batch();
+       for (final producto in productos) {
+-        lote.set(
+-          _coleccion.doc(producto.id),
+-          ProductoDto.aFirestore(producto),
+-        );
++        lote.set(_coleccion.doc(producto.id), ProductoDto.aFirestore(producto));
+       }
+       await lote.commit();
+     });
+@@ -84,4 +81,4 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
+       throw Falla(error.code);
+     }
+   }
+-}*/
++}
+diff --git a/lib/data/firestore/firestore_pedidos_repository.dart b/lib/data/firestore/firestore_pedidos_repository.dart
+index cf2d4ad..a94c40e 100644
+--- a/lib/data/firestore/firestore_pedidos_repository.dart
++++ b/lib/data/firestore/firestore_pedidos_repository.dart
+@@ -10,7 +10,7 @@ import 'package:express_bites/domain/entities/usuario.dart';
+ import 'package:express_bites/domain/failures/falla.dart';
+ import 'package:express_bites/domain/repositories/pedidos_repository.dart';
+ 
+-/**class FirestorePedidosRepository implements PedidosRepository {
++class FirestorePedidosRepository implements PedidosRepository {
+   FirestorePedidosRepository(FirebaseFirestore firestore)
+     : _coleccion = firestore.collection('pedidos');
+ 
+@@ -33,7 +33,6 @@ import 'package:express_bites/domain/repositories/pedidos_repository.dart';
+   // CREAR PEDIDO
+   // --------------------------------------------------
+ 
+-  @override
+   @override
+   Future<Pedido> crear({
+     required String id,
+@@ -311,4 +310,3 @@ import 'package:express_bites/domain/repositories/pedidos_repository.dart';
+     );
+   }
+ }
+-**/
+diff --git a/lib/data/local/catalogo_cache.dart b/lib/data/local/catalogo_cache.dart
+index 2d0caa5..6486161 100644
+--- a/lib/data/local/catalogo_cache.dart
++++ b/lib/data/local/catalogo_cache.dart
+@@ -4,7 +4,7 @@ import 'package:path/path.dart' as path;
+ import 'package:sqflite/sqflite.dart';
+ 
+ /// Copia local del catálogo remoto. Es un detalle de la capa de datos.
+-/**abstract interface class CatalogoCache {
++abstract interface class CatalogoCache {
+   Future<List<Producto>> leer();
+ 
+   Future<void> reemplazar(List<Producto> productos);
+@@ -39,10 +39,7 @@ class CatalogoCacheSqlite implements CatalogoCache {
+   @override
+   Future<List<Producto>> leer() async {
+     try {
+-      final filas = await _database.query(
+-        'catalogo_cache',
+-        orderBy: 'id ASC',
+-      );
++      final filas = await _database.query('catalogo_cache', orderBy: 'id ASC');
+       return [
+         for (final fila in filas)
+           Producto(
+@@ -80,4 +77,3 @@ class CatalogoCacheSqlite implements CatalogoCache {
+     }
+   }
+ }
+-**/
+diff --git a/lib/data/local/catalogo_inicial.dart b/lib/data/local/catalogo_inicial.dart
+index f5f109c..c278aec 100644
+--- a/lib/data/local/catalogo_inicial.dart
++++ b/lib/data/local/catalogo_inicial.dart
+@@ -2,7 +2,7 @@ import 'package:express_bites/domain/entities/producto.dart';
+ 
+ /// Menú de ejemplo de V1. Los mismos identificadores hacen que cargarlo sea
+ /// idempotente y conserve el orden definido por la referencia.
+-/**const List<Producto> catalogoInicial = [
++const List<Producto> catalogoInicial = [
+   Producto(
+     id: 'p1',
+     nombre: 'Café Americano',
+@@ -52,4 +52,4 @@ import 'package:express_bites/domain/entities/producto.dart';
+     precio: 6000,
+     minutosPreparacion: 7,
+   ),
+-];**/
++];
+diff --git a/lib/data/local/catalogo_sincronizado.dart b/lib/data/local/catalogo_sincronizado.dart
+index 5aace7c..c8b52fe 100644
+--- a/lib/data/local/catalogo_sincronizado.dart
++++ b/lib/data/local/catalogo_sincronizado.dart
+@@ -7,7 +7,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
+ /// Catálogo remoto con copia local: muestra primero lo último guardado, se
+ /// actualiza con la nube y, si la nube falla, sigue mostrando la copia.
+ /// La copia es una ayuda: si SQLite falla, la nube sigue funcionando.
+-/**class CatalogoSincronizado implements CatalogoRepository {
++class CatalogoSincronizado implements CatalogoRepository {
+   factory CatalogoSincronizado({
+     required CatalogoRepository remoto,
+     required CatalogoCache cache,
+@@ -65,4 +65,4 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
+ 
+   @override
+   Future<void> eliminar(String id) => _remoto.eliminar(id);
+-}**/
++}
+diff --git a/lib/data/local/sqlite_catalogo_repository.dart b/lib/data/local/sqlite_catalogo_repository.dart
+index af94959..39c2322 100644
+--- a/lib/data/local/sqlite_catalogo_repository.dart
++++ b/lib/data/local/sqlite_catalogo_repository.dart
+@@ -12,7 +12,7 @@ import 'package:sqflite/sqflite.dart';
+ /// Adaptador local de [CatalogoRepository] mediante SQLite.
+ ///
+ /// Solo esta clase conoce sqflite, tablas, filas y consultas SQL.
+-/**class SqliteCatalogoRepository implements CatalogoRepository {
++class SqliteCatalogoRepository implements CatalogoRepository {
+   SqliteCatalogoRepository._(this._database);
+ 
+   final Database _database;
+@@ -153,10 +153,7 @@ import 'package:sqflite/sqflite.dart';
+   }
+ 
+   Future<List<Producto>> _leer() async {
+-    final filas = await _database.query(
+-      'productos',
+-      orderBy: 'rowid ASC',
+-    );
++    final filas = await _database.query('productos', orderBy: 'rowid ASC');
+     return [for (final fila in filas) ProductoDto.desdeFila(fila).aEntidad()];
+   }
+ 
+@@ -169,4 +166,3 @@ import 'package:sqflite/sqflite.dart';
+     await _database.close();
+   }
+ }
+-**/
+diff --git a/lib/data/local/ticket_sqlite_repository.dart b/lib/data/local/ticket_sqlite_repository.dart
+index dceee20..3788f20 100644
+--- a/lib/data/local/ticket_sqlite_repository.dart
++++ b/lib/data/local/ticket_sqlite_repository.dart
+@@ -9,13 +9,16 @@ import 'package:sqflite/sqflite.dart';
+ 
+ /// Copia local de los pedidos del cliente para el ticket activo y el historial.
+ /// V2 mantiene su propio esquema SQLite, independiente del DTO de V1.
+-/**class TicketSqliteRepository implements TicketLocalRepository {
++class TicketSqliteRepository implements TicketLocalRepository {
+   TicketSqliteRepository._(this._database);
+ 
+   final Database _database;
+ 
+   static Future<TicketSqliteRepository> abrir() async {
+-    final ruta = path.join(await getDatabasesPath(), 'express_bites_tickets.db');
++    final ruta = path.join(
++      await getDatabasesPath(),
++      'express_bites_tickets.db',
++    );
+     final database = await openDatabase(
+       ruta,
+       version: 2,
+@@ -72,22 +75,17 @@ import 'package:sqflite/sqflite.dart';
+     final json = jsonEncode(PedidoDto.aJson(pedido));
+     try {
+       await _database.transaction((tx) async {
+-        await tx.insert(
+-          'pedidos_guardados',
+-          {
+-            'id': pedido.id,
+-            'uid': pedido.uid,
+-            'creado_en': pedido.creadoEn.millisecondsSinceEpoch,
+-            'json': json,
+-          },
+-          conflictAlgorithm: ConflictAlgorithm.replace,
+-        );
++        await tx.insert('pedidos_guardados', {
++          'id': pedido.id,
++          'uid': pedido.uid,
++          'creado_en': pedido.creadoEn.millisecondsSinceEpoch,
++          'json': json,
++        }, conflictAlgorithm: ConflictAlgorithm.replace);
+         // Conserva una fila de acceso rápido al último ticket de cada usuario.
+-        await tx.insert(
+-          'tickets',
+-          {'uid': pedido.uid, 'json': json},
+-          conflictAlgorithm: ConflictAlgorithm.replace,
+-        );
++        await tx.insert('tickets', {
++          'uid': pedido.uid,
++          'json': json,
++        }, conflictAlgorithm: ConflictAlgorithm.replace);
+       });
+     } on DatabaseException {
+       throw const Falla('base-local');
+@@ -156,7 +154,11 @@ import 'package:sqflite/sqflite.dart';
+   Future<void> reemplazarTodos(String uid, List<Pedido> pedidos) async {
+     try {
+       await _database.transaction((tx) async {
+-        await tx.delete('pedidos_guardados', where: 'uid = ?', whereArgs: [uid]);
++        await tx.delete(
++          'pedidos_guardados',
++          where: 'uid = ?',
++          whereArgs: [uid],
++        );
+         await tx.delete('tickets', where: 'uid = ?', whereArgs: [uid]);
+ 
+         final ordenados = [...pedidos]
+@@ -171,14 +173,10 @@ import 'package:sqflite/sqflite.dart';
+           }, conflictAlgorithm: ConflictAlgorithm.replace);
+         }
+         if (ordenados.isNotEmpty) {
+-          await tx.insert(
+-            'tickets',
+-            {
+-              'uid': uid,
+-              'json': jsonEncode(PedidoDto.aJson(ordenados.first)),
+-            },
+-            conflictAlgorithm: ConflictAlgorithm.replace,
+-          );
++          await tx.insert('tickets', {
++            'uid': uid,
++            'json': jsonEncode(PedidoDto.aJson(ordenados.first)),
++          }, conflictAlgorithm: ConflictAlgorithm.replace);
+         }
+       });
+     } on DatabaseException {
+@@ -195,4 +193,3 @@ import 'package:sqflite/sqflite.dart';
+ 
+   Future<void> cerrar() => _database.close();
+ }
+-**/
+diff --git a/lib/data/preferencias/preferencias_shared.dart b/lib/data/preferencias/preferencias_shared.dart
+index 9652dc4..d99bf7c 100644
+--- a/lib/data/preferencias/preferencias_shared.dart
++++ b/lib/data/preferencias/preferencias_shared.dart
+@@ -1,7 +1,7 @@
+ import 'package:express_bites/domain/repositories/preferencias_repository.dart';
+ import 'package:shared_preferences/shared_preferences.dart';
+ 
+-/**class PreferenciasShared implements PreferenciasRepository {
++class PreferenciasShared implements PreferenciasRepository {
+   static const _claveTema = 'modo_tema';
+ 
+   @override
+@@ -19,4 +19,4 @@ import 'package:shared_preferences/shared_preferences.dart';
+     final preferencias = await SharedPreferences.getInstance();
+     await preferencias.setString(_claveTema, modo.name);
+   }
+-}**/
++}
+diff --git a/lib/data/seguridad/sesion_segura_storage.dart b/lib/data/seguridad/sesion_segura_storage.dart
+index 8331493..e065302 100644
+--- a/lib/data/seguridad/sesion_segura_storage.dart
++++ b/lib/data/seguridad/sesion_segura_storage.dart
+@@ -5,7 +5,7 @@ import 'package:express_bites/domain/entities/usuario.dart';
+ import 'package:express_bites/domain/repositories/sesion_segura.dart';
+ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+ 
+-/**class SesionSeguraStorage implements SesionSegura {
++class SesionSeguraStorage implements SesionSegura {
+   SesionSeguraStorage([FlutterSecureStorage? almacenamiento])
+     : _almacenamiento = almacenamiento ?? const FlutterSecureStorage();
+ 
+@@ -54,4 +54,3 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+     }
+   }
+ }
+-**/
+diff --git a/lib/domain/entities/clima.dart b/lib/domain/entities/clima.dart
+index 30ee0d3..cac448a 100644
+--- a/lib/domain/entities/clima.dart
++++ b/lib/domain/entities/clima.dart
+@@ -1,6 +1,6 @@
+ /// Condiciones actuales del campus utilizadas por la tarjeta de recomendación.
+ /// Mantiene la misma regla funcional de V1.
+-/**class Clima {
++class Clima {
+   const Clima({required this.temperatura, required this.lluvia});
+ 
+   final double temperatura;
+@@ -8,4 +8,4 @@
+ 
+   String get categoriaSugerida =>
+       (lluvia > 0 || temperatura < 20) ? 'Bebidas calientes' : 'Bebidas frías';
+-}**/
++}
+diff --git a/lib/domain/entities/estado_pedido.dart b/lib/domain/entities/estado_pedido.dart
+index 5f2e8cc..2674b06 100644
+--- a/lib/domain/entities/estado_pedido.dart
++++ b/lib/domain/entities/estado_pedido.dart
+@@ -1,5 +1,5 @@
+ /// Estados internos de V2 con las mismas etiquetas que ve el usuario de V1.
+-/**enum EstadoPedido {
++enum EstadoPedido {
+   pendiente,
+   listo,
+   entregado;
+@@ -18,4 +18,4 @@
+     EstadoPedido.listo => 'Listo para recoger',
+     EstadoPedido.entregado => 'Entregado',
+   };
+-}**/
++}
+diff --git a/lib/domain/entities/linea_pedido.dart b/lib/domain/entities/linea_pedido.dart
+index 1b2a3b1..944e5e9 100644
+--- a/lib/domain/entities/linea_pedido.dart
++++ b/lib/domain/entities/linea_pedido.dart
+@@ -3,7 +3,7 @@
+ /// La estructura técnica de V2 conserva los datos de configuración de V1 sin
+ /// depender de widgets. `precio` es el precio unitario; `subtotal` contempla
+ /// la cantidad seleccionada en el carrito.
+-/**class LineaPedido {
++class LineaPedido {
+   const LineaPedido({
+     required this.nombre,
+     required this.precio,
+@@ -46,4 +46,3 @@
+     cantidad: nuevaCantidad,
+   );
+ }
+-**/
+diff --git a/lib/domain/entities/nuevo_pedido.dart b/lib/domain/entities/nuevo_pedido.dart
+index 7a474f7..7a6180e 100644
+--- a/lib/domain/entities/nuevo_pedido.dart
++++ b/lib/domain/entities/nuevo_pedido.dart
+@@ -5,7 +5,7 @@ import 'package:express_bites/domain/failures/falla.dart';
+ ///
+ /// Reglas funcionales alineadas con V1: no se permite un carrito vacío y la
+ /// recogida debe quedar al menos 15 minutos después de la hora de confirmación.
+-/**class NuevoPedido {
++class NuevoPedido {
+   NuevoPedido({
+     required List<LineaPedido> lineas,
+     required this.franja,
+@@ -24,4 +24,3 @@ import 'package:express_bites/domain/failures/falla.dart';
+ 
+   double get total => lineas.fold(0, (suma, linea) => suma + linea.subtotal);
+ }
+-**/
+diff --git a/lib/domain/entities/nuevo_producto.dart b/lib/domain/entities/nuevo_producto.dart
+index abd3c2a..45db0fa 100644
+--- a/lib/domain/entities/nuevo_producto.dart
++++ b/lib/domain/entities/nuevo_producto.dart
+@@ -3,7 +3,7 @@ import 'package:express_bites/domain/failures/falla.dart';
+ /// Datos validados para registrar un producto nuevo.
+ ///
+ /// La regla de negocio vive en el dominio, no en un formulario ni en SQLite.
+-/**class NuevoProducto {
++class NuevoProducto {
+   NuevoProducto({
+     required String nombre,
+     required String categoria,
+@@ -25,4 +25,3 @@ import 'package:express_bites/domain/failures/falla.dart';
+   final double precio;
+   final int minutosPreparacion;
+ }
+-**/
+diff --git a/lib/domain/entities/pedido.dart b/lib/domain/entities/pedido.dart
+index c97a3ba..3bf8932 100644
+--- a/lib/domain/entities/pedido.dart
++++ b/lib/domain/entities/pedido.dart
+@@ -1,7 +1,7 @@
+ import 'package:express_bites/domain/entities/estado_pedido.dart';
+ import 'package:express_bites/domain/entities/linea_pedido.dart';
+ 
+-/**class Pedido {
++class Pedido {
+   const Pedido({
+     required this.id,
+     required this.claimId,
+@@ -44,4 +44,3 @@ import 'package:express_bites/domain/entities/linea_pedido.dart';
+     );
+   }
+ }
+-**/
+diff --git a/lib/domain/entities/producto.dart b/lib/domain/entities/producto.dart
+index 2fcd9ef..ea6fa03 100644
+--- a/lib/domain/entities/producto.dart
++++ b/lib/domain/entities/producto.dart
+@@ -1,7 +1,7 @@
+ /// Entidad de dominio que representa un producto del catálogo de ExpressBites.
+ ///
+ /// No depende de Flutter, Firebase, SQLite ni de detalles de persistencia.
+-/**class Producto {
++class Producto {
+   const Producto({
+     required this.id,
+     required this.nombre,
+@@ -45,4 +45,3 @@
+     );
+   }
+ }
+-**/
+diff --git a/lib/domain/entities/rol.dart b/lib/domain/entities/rol.dart
+index 77fecb9..5eb2280 100644
+--- a/lib/domain/entities/rol.dart
++++ b/lib/domain/entities/rol.dart
+@@ -1,6 +1,6 @@
+ /// Rol de una cuenta. Un valor desconocido se trata como [cliente]: ante la
+ /// duda, el menor privilegio.
+-/**enum Rol {
++enum Rol {
+   cliente,
+   personal;
+ 
+@@ -8,4 +8,3 @@
+     return valor == 'personal' ? Rol.personal : Rol.cliente;
+   }
+ }
+-**/
+diff --git a/lib/domain/entities/usuario.dart b/lib/domain/entities/usuario.dart
+index 3999810..3e40c04 100644
+--- a/lib/domain/entities/usuario.dart
++++ b/lib/domain/entities/usuario.dart
+@@ -1,6 +1,6 @@
+ import 'package:express_bites/domain/entities/rol.dart';
+ 
+-/**class Usuario {
++class Usuario {
+   const Usuario({required this.uid, required this.correo, required this.rol});
+ 
+   final String uid;
+@@ -9,4 +9,3 @@ import 'package:express_bites/domain/entities/rol.dart';
+ 
+   bool get esPersonal => rol == Rol.personal;
+ }
+-**/
+diff --git a/lib/domain/failures/falla.dart b/lib/domain/failures/falla.dart
+index 35e0252..8e0b18a 100644
+--- a/lib/domain/failures/falla.dart
++++ b/lib/domain/failures/falla.dart
+@@ -2,7 +2,7 @@
+ ///
+ /// La capa de datos traduce excepciones de Firebase/SQLite a [Falla]. La capa
+ /// de presentación traduce su código a un mensaje legible para la persona.
+-/**class Falla implements Exception {
++class Falla implements Exception {
+   const Falla(this.codigo);
+ 
+   final String codigo;
+@@ -10,4 +10,3 @@
+   @override
+   String toString() => 'Falla($codigo)';
+ }
+-**/
+diff --git a/lib/domain/repositories/clima_repository.dart b/lib/domain/repositories/clima_repository.dart
+index 922b287..ff49fcc 100644
+--- a/lib/domain/repositories/clima_repository.dart
++++ b/lib/domain/repositories/clima_repository.dart
+@@ -1,5 +1,5 @@
+ import 'package:express_bites/domain/entities/clima.dart';
+ 
+-/**abstract interface class ClimaRepository {
++abstract interface class ClimaRepository {
+   Future<Clima> actual();
+-}**/
++}
+diff --git a/lib/domain/usecases/obtener_clima.dart b/lib/domain/usecases/obtener_clima.dart
+index 83ad2df..0c75842 100644
+--- a/lib/domain/usecases/obtener_clima.dart
++++ b/lib/domain/usecases/obtener_clima.dart
+@@ -1,11 +1,10 @@
+ import 'package:express_bites/domain/entities/clima.dart';
+ import 'package:express_bites/domain/repositories/clima_repository.dart';
+ 
+-/**class ObtenerClima {
++class ObtenerClima {
+   const ObtenerClima(this._repository);
+ 
+   final ClimaRepository _repository;
+ 
+   Future<Clima> call() => _repository.actual();
+ }
+-**/
+diff --git a/lib/presentation/catalogo/catalogo_view_model.dart b/lib/presentation/catalogo/catalogo_view_model.dart
+index d3e0041..920e456 100644
+--- a/lib/presentation/catalogo/catalogo_view_model.dart
++++ b/lib/presentation/catalogo/catalogo_view_model.dart
+@@ -7,7 +7,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+-/**@immutable
++@immutable
+ class CatalogoEstado {
+   const CatalogoEstado({
+     this.productos,
+@@ -150,4 +150,3 @@ class CatalogoViewModel extends Notifier<CatalogoEstado> {
+     if (state.error != null) state = state.copyWith(limpiarError: true);
+   }
+ }
+-**/
+diff --git a/lib/presentation/catalogo/catalogo_vista.dart b/lib/presentation/catalogo/catalogo_vista.dart
+index 4e0706d..feee650 100644
+--- a/lib/presentation/catalogo/catalogo_vista.dart
++++ b/lib/presentation/catalogo/catalogo_vista.dart
+@@ -8,11 +8,8 @@ import 'package:express_bites/widgets/producto_card.dart';
+ import 'package:material_ui/material_ui.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+-/**class CatalogoVista extends ConsumerWidget {
+-  const CatalogoVista({
+-    super.key,
+-    required this.onAbrirDetalle,
+-  });
++class CatalogoVista extends ConsumerWidget {
++  const CatalogoVista({super.key, required this.onAbrirDetalle});
+ 
+   final void Function(Producto producto) onAbrirDetalle;
+ 
+@@ -98,7 +95,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ }
+ 
+ class _Chip extends StatelessWidget {
+-  const _Chip({required this.texto, required this.seleccionado, required this.onTap});
++  const _Chip({
++    required this.texto,
++    required this.seleccionado,
++    required this.onTap,
++  });
+   final String texto;
+   final bool seleccionado;
+   final VoidCallback onTap;
+@@ -137,7 +138,10 @@ class _TarjetaClima extends StatelessWidget {
+       EstadoClima.error => ListTile(
+         leading: const Icon(Icons.cloud_off),
+         title: Text(clima.error ?? 'No se pudo consultar el clima'),
+-        trailing: TextButton(onPressed: onReintentar, child: const Text('Reintentar')),
++        trailing: TextButton(
++          onPressed: onReintentar,
++          child: const Text('Reintentar'),
++        ),
+       ),
+       EstadoClima.listo => _listo(clima.clima!),
+     };
+@@ -160,4 +164,3 @@ class _TarjetaClima extends StatelessWidget {
+     ),
+   );
+ }
+-**/
+diff --git a/lib/presentation/catalogo/gestion_catalogo_pantalla.dart b/lib/presentation/catalogo/gestion_catalogo_pantalla.dart
+index fc2ec27..65fdf16 100644
+--- a/lib/presentation/catalogo/gestion_catalogo_pantalla.dart
++++ b/lib/presentation/catalogo/gestion_catalogo_pantalla.dart
+@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+ /// Vista operativa del menú del personal. Las acciones pasan por el ViewModel
+ /// y los casos de uso; no se crean repositorios ni dependencias en la pantalla.
+-/**class GestionCatalogoPantalla extends ConsumerWidget {
++class GestionCatalogoPantalla extends ConsumerWidget {
+   const GestionCatalogoPantalla({super.key});
+ 
+   @override
+@@ -27,7 +27,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+                 if (catalogo.error != null)
+                   Padding(
+                     padding: const EdgeInsets.all(8),
+-                    child: Text(catalogo.error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
++                    child: Text(
++                      catalogo.error!,
++                      style: TextStyle(
++                        color: Theme.of(context).colorScheme.error,
++                      ),
++                    ),
+                   ),
+                 Expanded(
+                   child: (catalogo.productos ?? const []).isEmpty
+@@ -44,10 +49,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+                             for (final producto in catalogo.productos!)
+                               SwitchListTile(
+                                 title: Text(producto.nombre),
+-                                subtitle: Text('${producto.categoria} · ${formatoDinero(producto.precio)}'),
++                                subtitle: Text(
++                                  '${producto.categoria} · ${formatoDinero(producto.precio)}',
++                                ),
+                                 value: producto.disponible,
+                                 onChanged: enLinea
+-                                    ? (disponible) => acciones.cambiarDisponibilidad(producto.id, disponible)
++                                    ? (disponible) =>
++                                          acciones.cambiarDisponibilidad(
++                                            producto.id,
++                                            disponible,
++                                          )
+                                     : null,
+                               ),
+                           ],
+@@ -58,5 +69,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+     );
+   }
+ }
+-
+-*/
+diff --git a/pubspec.lock b/pubspec.lock
+index b533e17..703a337 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -846,10 +846,10 @@ packages:
+     dependency: transitive
+     description:
+       name: test_api
+-      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
++      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+       url: "https://pub.dev"
+     source: hosted
+-    version: "0.7.14"
++    version: "0.7.12"
+   timezone:
+     dependency: transitive
+     description:
+diff --git a/windows/flutter/generated_plugins.cmake b/windows/flutter/generated_plugins.cmake
+index 21dccab..cd3612d 100644
+--- a/windows/flutter/generated_plugins.cmake
++++ b/windows/flutter/generated_plugins.cmake
+@@ -3,10 +3,10 @@
+ #
+ 
+ list(APPEND FLUTTER_PLUGIN_LIST
+-  connectivity_plus
+-  firebase_core
+   cloud_firestore
++  connectivity_plus
+   firebase_auth
++  firebase_core
+   flutter_secure_storage_windows
+ )
+ 
