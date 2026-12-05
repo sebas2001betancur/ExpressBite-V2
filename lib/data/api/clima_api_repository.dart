@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
 
 /// Consulta Open-Meteo con la misma ubicación, variables y comportamiento
 /// observable de V1; el cliente HTTP se mantiene inyectable en V2.
-/**class ClimaApiRepository implements ClimaRepository {
+class ClimaApiRepository implements ClimaRepository {
   ClimaApiRepository({http.Client? cliente})
     : _cliente = cliente ?? http.Client();
 
@@ -20,14 +20,14 @@ import 'package:http/http.dart' as http;
     'latitude': '6.17',
     'longitude': '-75.58',
     'current': 'temperature_2m,precipitation',
-  });**/
+  });
 
-/**  @override
+  @override
   Future<Clima> actual() async {
     try {
-      final respuesta = await _cliente.get(_url).timeout(
-        const Duration(seconds: 5),
-      );
+      final respuesta = await _cliente
+          .get(_url)
+          .timeout(const Duration(seconds: 5));
       if (respuesta.statusCode != 200) {
         throw Falla('servidor-${respuesta.statusCode}');
       }
@@ -48,4 +48,4 @@ import 'package:http/http.dart' as http;
       throw const Falla('sin-conexion');
     }
   }
-}**/
+}
