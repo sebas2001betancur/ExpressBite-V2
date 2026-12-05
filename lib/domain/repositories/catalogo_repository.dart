@@ -5,7 +5,7 @@ import 'package:express_bites/domain/entities/producto.dart';
 ///
 /// El dominio define lo que necesita. Firestore, SQLite y las fuentes falsas
 /// de pruebas implementan este contrato sin modificar los casos de uso.
-/**abstract interface class CatalogoRepository {
+abstract interface class CatalogoRepository {
   Stream<List<Producto>> observar();
 
   Future<void> agregar(NuevoProducto nuevo);
@@ -17,4 +17,3 @@ import 'package:express_bites/domain/entities/producto.dart';
 
   Future<void> eliminar(String id);
 }
-**/
