@@ -7,7 +7,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
 /// Catálogo remoto con copia local: muestra primero lo último guardado, se
 /// actualiza con la nube y, si la nube falla, sigue mostrando la copia.
 /// La copia es una ayuda: si SQLite falla, la nube sigue funcionando.
-/**class CatalogoSincronizado implements CatalogoRepository {
+class CatalogoSincronizado implements CatalogoRepository {
   factory CatalogoSincronizado({
     required CatalogoRepository remoto,
     required CatalogoCache cache,
@@ -65,4 +65,4 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
 
   @override
   Future<void> eliminar(String id) => _remoto.eliminar(id);
-}**/
+}
