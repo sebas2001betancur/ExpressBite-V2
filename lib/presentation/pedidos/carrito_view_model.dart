@@ -7,7 +7,7 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**@immutable
+@immutable
 class CarritoEstado {
   const CarritoEstado({
     this.lineas = const [],
@@ -75,13 +75,19 @@ class CarritoViewModel extends Notifier<CarritoEstado> {
     } else {
       nuevas[indice] = nuevas[indice].conCantidad(nuevaCantidad);
     }
-    state = state.copyWith(lineas: List.unmodifiable(nuevas), limpiarError: true);
+    state = state.copyWith(
+      lineas: List.unmodifiable(nuevas),
+      limpiarError: true,
+    );
   }
 
   void quitar(int indice) {
     if (indice < 0 || indice >= state.lineas.length) return;
     final nuevas = [...state.lineas]..removeAt(indice);
-    state = state.copyWith(lineas: List.unmodifiable(nuevas), limpiarError: true);
+    state = state.copyWith(
+      lineas: List.unmodifiable(nuevas),
+      limpiarError: true,
+    );
   }
 
   void elegirAtajo(Duration duracion) {
@@ -120,11 +126,7 @@ class CarritoViewModel extends Notifier<CarritoEstado> {
 
     final NuevoPedido nuevo;
     try {
-      nuevo = NuevoPedido(
-        lineas: state.lineas,
-        franja: recogida,
-        ahora: ahora,
-      );
+      nuevo = NuevoPedido(lineas: state.lineas, franja: recogida, ahora: ahora);
     } catch (error) {
       state = state.copyWith(error: mensajeDeFalla(error));
       return null;
@@ -149,4 +151,3 @@ class CarritoViewModel extends Notifier<CarritoEstado> {
     }
   }
 }
-*/
