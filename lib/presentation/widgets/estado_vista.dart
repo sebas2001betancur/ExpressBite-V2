@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Los cuatro estados que toda pantalla con datos remotos debe resolver.
-/**class VistaCargando extends StatelessWidget {
+class VistaCargando extends StatelessWidget {
   const VistaCargando({super.key});
 
   @override
@@ -37,10 +37,7 @@ class VistaVacia extends StatelessWidget {
             Text(mensaje, textAlign: TextAlign.center),
             if (accion != null) ...[
               const SizedBox(height: 12),
-              FilledButton(
-                onPressed: alPresionar,
-                child: Text(accion!),
-              ),
+              FilledButton(onPressed: alPresionar, child: Text(accion!)),
             ],
           ],
         ),
@@ -103,7 +100,8 @@ class BannerSinConexion extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              detalle ?? 'Sin conexión: mostrando lo último guardado en el teléfono',
+              detalle ??
+                  'Sin conexión: mostrando lo último guardado en el teléfono',
               style: TextStyle(color: colores.onErrorContainer),
             ),
           ),
@@ -112,5 +110,3 @@ class BannerSinConexion extends StatelessWidget {
     );
   }
 }
-
-**/
