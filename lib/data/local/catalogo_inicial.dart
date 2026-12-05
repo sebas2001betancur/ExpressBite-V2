@@ -2,7 +2,7 @@ import 'package:express_bites/domain/entities/producto.dart';
 
 /// Menú de ejemplo de V1. Los mismos identificadores hacen que cargarlo sea
 /// idempotente y conserve el orden definido por la referencia.
-/**const List<Producto> catalogoInicial = [
+const List<Producto> catalogoInicial = [
   Producto(
     id: 'p1',
     nombre: 'Café Americano',
@@ -52,4 +52,4 @@ import 'package:express_bites/domain/entities/producto.dart';
     precio: 6000,
     minutosPreparacion: 7,
   ),
-];**/
+];
