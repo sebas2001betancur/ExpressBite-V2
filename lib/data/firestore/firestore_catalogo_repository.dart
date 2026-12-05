@@ -10,7 +10,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
 /// La colección esperada se llama `productos`. Los documentos usan los campos
 /// nombre, categoria, precio, minutosPreparacion y disponible.
 
-/*class FirestoreCatalogoRepository implements CatalogoRepository {
+class FirestoreCatalogoRepository implements CatalogoRepository {
   FirestoreCatalogoRepository(FirebaseFirestore firestore)
     : _firestore = firestore,
       _coleccion = firestore.collection('productos');
@@ -56,10 +56,7 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
     return _proteger(() async {
       final lote = _firestore.batch();
       for (final producto in productos) {
-        lote.set(
-          _coleccion.doc(producto.id),
-          ProductoDto.aFirestore(producto),
-        );
+        lote.set(_coleccion.doc(producto.id), ProductoDto.aFirestore(producto));
       }
       await lote.commit();
     });
@@ -84,4 +81,4 @@ import 'package:express_bites/domain/repositories/catalogo_repository.dart';
       throw Falla(error.code);
     }
   }
-}*/
+}
