@@ -6,7 +6,7 @@ import 'package:express_bites/presentation/tema/tema_view_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class PerfilPantalla extends ConsumerWidget {
+class PerfilPantalla extends ConsumerWidget {
   const PerfilPantalla({super.key, required this.usuario});
 
   final Usuario usuario;
@@ -34,7 +34,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
                 ListTile(
                   leading: const Icon(Icons.badge_outlined),
                   title: const Text('Tipo de cuenta'),
-                  subtitle: Text(usuario.rol == Rol.cliente ? 'Cliente' : 'Personal de barra'),
+                  subtitle: Text(
+                    usuario.rol == Rol.cliente
+                        ? 'Cliente'
+                        : 'Personal de barra',
+                  ),
                 ),
               ],
             ),
@@ -44,9 +48,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
           const SizedBox(height: 8),
           SegmentedButton<ThemeMode>(
             segments: const [
-              ButtonSegment(value: ThemeMode.light, label: Text('Claro'), icon: Icon(Icons.light_mode)),
+              ButtonSegment(
+                value: ThemeMode.light,
+                label: Text('Claro'),
+                icon: Icon(Icons.light_mode),
+              ),
               ButtonSegment(value: ThemeMode.system, label: Text('Sistema')),
-              ButtonSegment(value: ThemeMode.dark, label: Text('Oscuro'), icon: Icon(Icons.dark_mode)),
+              ButtonSegment(
+                value: ThemeMode.dark,
+                label: Text('Oscuro'),
+                icon: Icon(Icons.dark_mode),
+              ),
             ],
             selected: {modo.themeMode},
             onSelectionChanged: (seleccion) => temaVm.cambiar(seleccion.first),
@@ -56,7 +68,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
             FilledButton.icon(
               onPressed: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => HistorialPantalla(usuario: usuario)),
+                MaterialPageRoute(
+                  builder: (_) => HistorialPantalla(usuario: usuario),
+                ),
               ),
               icon: const Icon(Icons.history),
               label: const Padding(
@@ -78,4 +92,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-**/

@@ -9,7 +9,7 @@ import 'package:express_bites/presentation/widgets/estado_vista.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class PersonalShell extends ConsumerWidget {
+class PersonalShell extends ConsumerWidget {
   const PersonalShell({super.key, required this.usuario});
 
   final Usuario usuario;
@@ -29,8 +29,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
             decoration: const InputDecoration(hintText: 'EB-XXXXXXXX'),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancelar')),
-            FilledButton(onPressed: () => Navigator.pop(dialogContext, controller.text), child: const Text('Entregar')),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Cancelar'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(dialogContext, controller.text),
+              child: const Text('Entregar'),
+            ),
           ],
         ),
       );
@@ -38,13 +44,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
       controller.dispose();
     }
     if (codigo == null || codigo.trim().isEmpty || !context.mounted) return;
-    final exito = await ref.read(personalViewModelProvider.notifier).validar(codigo);
+    final exito = await ref
+        .read(personalViewModelProvider.notifier)
+        .validar(codigo);
     if (!context.mounted) return;
     final error = ref.read(personalViewModelProvider).error;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(exito
-          ? 'Pedido ${codigo.trim().toUpperCase()} entregado'
-          : (error ?? 'No se pudo validar el pedido'))),
+      SnackBar(
+        content: Text(
+          exito
+              ? 'Pedido ${codigo.trim().toUpperCase()} entregado'
+              : (error ?? 'No se pudo validar el pedido'),
+        ),
+      ),
     );
   }
 
@@ -62,7 +74,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
             icon: const Icon(Icons.restaurant_menu),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const GestionCatalogoPantalla()),
+              MaterialPageRoute(
+                builder: (_) => const GestionCatalogoPantalla(),
+              ),
             ),
           ),
           IconButton(
@@ -70,7 +84,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
             icon: const Icon(Icons.person),
             onPressed: () => Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => PerfilPantalla(usuario: usuario)),
+              MaterialPageRoute(
+                builder: (_) => PerfilPantalla(usuario: usuario),
+              ),
             ),
           ),
         ],
@@ -82,22 +98,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
       ),
       body: Column(
         children: [
-          if (!enLinea) const BannerSinConexion(detalle: 'Sin conexión: la consulta está limitada a los datos disponibles.'),
+          if (!enLinea)
+            const BannerSinConexion(
+              detalle: 'Sin conexión: la consulta está limitada a los datos disponibles.',
+            ),
           if (estado.error != null)
             Padding(
               padding: const EdgeInsets.all(8),
-              child: Text(estado.error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(
+                estado.error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
           Expanded(
             child: estado.cargando
                 ? const VistaCargando()
                 : pedidos.isEmpty
-                    ? const VistaVacia(icono: Icons.inbox_outlined, mensaje: 'No hay pedidos activos')
-                    : ListView.builder(
-                        padding: const EdgeInsets.only(bottom: 88),
-                        itemCount: pedidos.length,
-                        itemBuilder: (context, indice) => _tarjeta(context, ref, pedidos[indice]),
-                      ),
+                ? const VistaVacia(
+                    icono: Icons.inbox_outlined,
+                    mensaje: 'No hay pedidos activos',
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsets.only(bottom: 88),
+                    itemCount: pedidos.length,
+                    itemBuilder: (context, indice) =>
+                        _tarjeta(context, ref, pedidos[indice]),
+                  ),
           ),
         ],
       ),
@@ -115,18 +141,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
           children: [
             Row(
               children: [
-                Expanded(child: Text('${formatoHora(pedido.franja)} · ${pedido.claimId}', style: Theme.of(context).textTheme.titleMedium)),
+                Expanded(
+                  child: Text(
+                    '${formatoHora(pedido.franja)} · ${pedido.claimId}',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
                 Chip(label: Text(pedido.estado.etiqueta)),
               ],
             ),
             for (final linea in pedido.lineas)
-              Text('${linea.cantidad} × ${linea.nombre} (${linea.descripcion})${linea.notas.isEmpty ? '' : ' · ${linea.notas}'}'),
+              Text(
+                '${linea.cantidad} × ${linea.nombre} (${linea.descripcion})${linea.notas.isEmpty ? '' : ' · ${linea.notas}'}',
+              ),
             if (pedido.pendiente) const Text('(sin enviar)'),
             Align(
               alignment: Alignment.centerRight,
               child: enPreparacion
                   ? FilledButton(
-                      onPressed: () => ref.read(personalViewModelProvider.notifier).marcarListo(pedido.id),
+                      onPressed: () => ref
+                          .read(personalViewModelProvider.notifier)
+                          .marcarListo(pedido.id),
                       child: const Text('Marcar listo'),
                     )
                   : OutlinedButton(
@@ -140,4 +175,3 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
     );
   }
 }
-**/

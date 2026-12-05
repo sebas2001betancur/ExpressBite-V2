@@ -12,26 +12,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Los ViewModels son Notifiers: exponen estado inmutable y acciones, mientras
 /// Riverpod resuelve sus dependencias y controla su ciclo de vida.
-/**final cuentaViewModelProvider =
-    NotifierProvider<CuentaViewModel, CuentaEstado>(CuentaViewModel.new);
-final temaViewModelProvider =
-    NotifierProvider<TemaViewModel, ModoTema>(TemaViewModel.new);
-final conexionViewModelProvider =
-    NotifierProvider<ConexionViewModel, bool>(ConexionViewModel.new);
+final cuentaViewModelProvider = NotifierProvider<CuentaViewModel, CuentaEstado>(
+  CuentaViewModel.new,
+);
+final temaViewModelProvider = NotifierProvider<TemaViewModel, ModoTema>(
+  TemaViewModel.new,
+);
+final conexionViewModelProvider = NotifierProvider<ConexionViewModel, bool>(
+  ConexionViewModel.new,
+);
 final catalogoViewModelProvider =
     NotifierProvider<CatalogoViewModel, CatalogoEstado>(CatalogoViewModel.new);
-final climaViewModelProvider =
-    NotifierProvider<ClimaViewModel, ClimaEstado>(ClimaViewModel.new);
+final climaViewModelProvider = NotifierProvider<ClimaViewModel, ClimaEstado>(
+  ClimaViewModel.new,
+);
 final personalViewModelProvider =
     NotifierProvider<PersonalViewModel, PersonalEstado>(PersonalViewModel.new);
-final carritoViewModelProvider = NotifierProvider.family<
-    CarritoViewModel,
-    CarritoEstado,
-    Usuario
-  >(CarritoViewModel.new);
-final ticketsViewModelProvider = NotifierProvider.family<
-    TicketsViewModel,
-    TicketsEstado,
-    Usuario
-  >(TicketsViewModel.new);
-**/
+final carritoViewModelProvider =
+    NotifierProvider.family<CarritoViewModel, CarritoEstado, Usuario>(
+      CarritoViewModel.new,
+    );
+final ticketsViewModelProvider =
+    NotifierProvider.family<TicketsViewModel, TicketsEstado, Usuario>(
+      TicketsViewModel.new,
+    );
