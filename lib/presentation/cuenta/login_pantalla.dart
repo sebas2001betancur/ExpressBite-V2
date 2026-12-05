@@ -3,7 +3,7 @@ import 'package:express_bites/presentation/providers/view_models_providers.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/**class LoginPantalla extends ConsumerStatefulWidget {
+class LoginPantalla extends ConsumerStatefulWidget {
   const LoginPantalla({super.key});
 
   @override
@@ -26,12 +26,14 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
 
   Future<void> _enviar() async {
     if (!_formKey.currentState!.validate()) return;
-    await ref.read(cuentaViewModelProvider.notifier).enviar(
-      registro: _registro,
-      correo: _correo.text,
-      clave: _clave.text,
-      rol: _rol,
-    );
+    await ref
+        .read(cuentaViewModelProvider.notifier)
+        .enviar(
+          registro: _registro,
+          correo: _correo.text,
+          clave: _clave.text,
+          rol: _rol,
+        );
   }
 
   @override
@@ -50,14 +52,24 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(Icons.local_cafe, size: 84, color: tema.colorScheme.primary),
+                    Icon(
+                      Icons.local_cafe,
+                      size: 84,
+                      color: tema.colorScheme.primary,
+                    ),
                     const SizedBox(height: 20),
                     Text(
                       'ExpressBites',
                       textAlign: TextAlign.center,
-                      style: tema.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                      style: tema.textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    Text('Pick & Go', textAlign: TextAlign.center, style: tema.textTheme.titleMedium),
+                    Text(
+                      'Pick & Go',
+                      textAlign: TextAlign.center,
+                      style: tema.textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 24),
                     SegmentedButton<bool>(
                       segments: const [
@@ -65,7 +77,8 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                         ButtonSegment(value: true, label: Text('Crear cuenta')),
                       ],
                       selected: {_registro},
-                      onSelectionChanged: (seleccion) => setState(() => _registro = seleccion.first),
+                      onSelectionChanged: (seleccion) =>
+                          setState(() => _registro = seleccion.first),
                     ),
                     const SizedBox(height: 20),
                     TextFormField(
@@ -79,7 +92,8 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                       validator: (valor) {
                         final correo = valor?.trim() ?? '';
                         if (correo.isEmpty) return 'Ingresa tu correo';
-                        if (!correo.contains('@') || !correo.contains('.')) return 'El correo no tiene un formato válido';
+                        if (!correo.contains('@') || !correo.contains('.'))
+                          return 'El correo no tiene un formato válido';
                         return null;
                       },
                     ),
@@ -93,8 +107,10 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                         border: OutlineInputBorder(),
                       ),
                       validator: (valor) {
-                        if (valor == null || valor.isEmpty) return 'Ingresa tu contraseña';
-                        if (valor.length < 6) return 'La contraseña necesita al menos 6 caracteres';
+                        if (valor == null || valor.isEmpty)
+                          return 'Ingresa tu contraseña';
+                        if (valor.length < 6)
+                          return 'La contraseña necesita al menos 6 caracteres';
                         return null;
                       },
                     ),
@@ -105,14 +121,28 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                       Wrap(
                         spacing: 8,
                         children: [
-                          ChoiceChip(label: const Text('Cliente'), selected: _rol == Rol.cliente, onSelected: (_) => setState(() => _rol = Rol.cliente)),
-                          ChoiceChip(label: const Text('Personal de barra'), selected: _rol == Rol.personal, onSelected: (_) => setState(() => _rol = Rol.personal)),
+                          ChoiceChip(
+                            label: const Text('Cliente'),
+                            selected: _rol == Rol.cliente,
+                            onSelected: (_) =>
+                                setState(() => _rol = Rol.cliente),
+                          ),
+                          ChoiceChip(
+                            label: const Text('Personal de barra'),
+                            selected: _rol == Rol.personal,
+                            onSelected: (_) =>
+                                setState(() => _rol = Rol.personal),
+                          ),
                         ],
                       ),
                     ],
                     if (cuenta.error != null) ...[
                       const SizedBox(height: 16),
-                      Text(cuenta.error!, textAlign: TextAlign.center, style: TextStyle(color: tema.colorScheme.error)),
+                      Text(
+                        cuenta.error!,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: tema.colorScheme.error),
+                      ),
                     ],
                     const SizedBox(height: 24),
                     FilledButton.icon(
@@ -120,7 +150,11 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
                       icon: const Icon(Icons.login),
                       label: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 12),
-                        child: Text(cuenta.ocupado ? 'Un momento...' : (_registro ? 'Crear cuenta' : 'Ingresar')),
+                        child: Text(
+                          cuenta.ocupado
+                              ? 'Un momento...'
+                              : (_registro ? 'Crear cuenta' : 'Ingresar'),
+                        ),
                       ),
                     ),
                   ],
@@ -133,4 +167,3 @@ class _LoginPantallaState extends ConsumerState<LoginPantalla> {
     );
   }
 }
-**/
