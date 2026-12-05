@@ -24,7 +24,7 @@ import 'package:express_bites/data/sistema/notificador_local.dart';
 import 'package:express_bites/firebase_options.dart';
 import 'package:express_bites/presentation/providers/dependencies_providers.dart';
 
-/**Future<void> main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (kIsWeb) databaseFactory = databaseFactoryFfiWeb;
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
@@ -59,4 +59,3 @@ import 'package:express_bites/presentation/providers/dependencies_providers.dart
     ),
   );
 }
-**/
