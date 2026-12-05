@@ -6,7 +6,7 @@ import 'package:express_bites/domain/entities/pedido.dart';
 /// Adaptador entre Firestore, SQLite (JSON) y las entidades del dominio.
 /// Los campos de personalización son opcionales al leer para conservar
 /// compatibilidad con pedidos guardados por versiones anteriores de V2.
-/**class PedidoDto {
+class PedidoDto {
   const PedidoDto._();
 
   static Pedido desdeFirestore(DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -78,7 +78,9 @@ import 'package:express_bites/domain/entities/pedido.dart';
     final precio = valor['precio'];
     final minutos = valor['minutos'];
     final cantidad = valor['cantidad'];
-    if (precio is! num || minutos is! num || (cantidad != null && cantidad is! num)) {
+    if (precio is! num ||
+        minutos is! num ||
+        (cantidad != null && cantidad is! num)) {
       throw const FormatException('Línea con números inválidos.');
     }
     final extras = valor['extras'];
@@ -86,10 +88,14 @@ import 'package:express_bites/domain/entities/pedido.dart';
       nombre: _texto(valor['nombre'], 'nombre'),
       precio: precio.toDouble(),
       minutosPreparacion: minutos.toInt(),
-      productoId: valor['productoId'] is String ? valor['productoId'] as String : '',
+      productoId: valor['productoId'] is String
+          ? valor['productoId'] as String
+          : '',
       tamano: valor['tamano'] is String ? valor['tamano'] as String : '',
       leche: valor['leche'] is String ? valor['leche'] as String : null,
-      extras: extras is List ? extras.whereType<String>().toList(growable: false) : const [],
+      extras: extras is List
+          ? extras.whereType<String>().toList(growable: false)
+          : const [],
       notas: valor['notas'] is String ? valor['notas'] as String : '',
       cantidad: cantidad == null ? 1 : (cantidad as num).toInt(),
     );
@@ -111,4 +117,4 @@ import 'package:express_bites/domain/entities/pedido.dart';
     if (valor is String && valor.isNotEmpty) return valor;
     throw FormatException('El campo "$campo" no contiene texto válido.');
   }
-}**/
+}
