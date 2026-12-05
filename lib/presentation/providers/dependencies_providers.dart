@@ -23,7 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Punto de entrada de las dependencias externas. La app real las configura
 /// en main.dart; las pruebas pueden reemplazarlas mediante ProviderContainer.
-/**final dependenciasProvider = Provider<Dependencias>(
+final dependenciasProvider = Provider<Dependencias>(
   (ref) => throw StateError('Dependencias no configuradas en ProviderScope'),
 );
 
@@ -91,4 +91,3 @@ final validarEntregaProvider = Provider<ValidarEntrega>(
 final obtenerClimaProvider = Provider<ObtenerClima>(
   (ref) => ObtenerClima(ref.watch(climaRepositoryProvider)),
 );
-**/
